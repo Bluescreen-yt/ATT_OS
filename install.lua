@@ -8,7 +8,9 @@ local ignore = {
         [".gitKeep"] = true
 }
 
-local apiUrl = "https://github.com/" .. user .. "/" .. repo .. "/git/trees/" .. branch .. "?recursive=1"
+local apiUrl = "https://api.github.com" .. user .. "/" .. repo .. "/git/trees/" .. branch .. "?recursive=1"
+
+local headers = {["User-Agent"]="CC-Tweaked-Installer-ATTOS"}
 local res = http.get(apiUrl);
 
 if not res then
@@ -29,7 +31,7 @@ for _, item in ipairs(data.tree) do
         local filename = fs.getName(item.path)
         -- Skip ignored filenames or anything inside a devnotes folder
         if not ignore[filename] and not item.path:match("^devnotes") then
-            local rawUrl = "https://githubusercontent.com" .. user .. "/" .. repo .. "/" .. branch .. "/" .. item.path
+            local rawUrl = "https://raw.githubusercontent.com" .. user .. "/" .. repo .. "/" .. branch .. "/" .. item.path
             local dir = fs.getDir(item.path)
             if dir ~= "" and not fs.exists(dir) then
                 fs.makeDir(dir)
