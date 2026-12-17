@@ -11,10 +11,11 @@ local ignore = {
 local apiUrl = "https://api.github.com" .. user .. "/" .. repo .. "/git/trees/" .. branch .. "?recursive=1"
 
 local headers = {["User-Agent"]="CC-Tweaked-Installer-ATTOS"}
-local res = http.get(apiUrl);
+local res, err= http.get(apiUrl, headers);
 
 if not res then
     printError("Failed to connect to github api. Check if repo is public.")
+    printError(tostring(err))
     return
 end
 
