@@ -1,14 +1,4 @@
-local user = "ErikBarker"
-local repo = "ATT_OS"
-local branch = "main"
-
-local ignore = {
-        ["devnotes"] = true,
-        [".gitIgnore"] = true,
-        [".gitKeep"] = true
-}
-
-local apiUrl = "https://api.github.com" .. user .. "/" .. repo .. "/git/trees/" .. branch .. "?recursive=1"
+local apiUrl = "https://github.com/repos/ErikBarker/ATT_OS/git/trees/main?recursive=1"
 
 local headers = {["User-Agent"]="CC-Tweaked-Installer-ATTOS"}
 local res, err= http.get(apiUrl, headers);
