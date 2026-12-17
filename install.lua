@@ -34,6 +34,10 @@ for _, item in ipairs(data.tree) do
             if dir ~= "" and not fs.exists(dir) then
                 fs.makeDir(dir)
             end
+            if fs.exists(item.path) then
+                print("Deleting: " .. item.path)
+                fs.delete(item.path)
+            end
             print("Downloading: " .. item.path)
             shell.run("wget", rawUrl, item.path)
         end
