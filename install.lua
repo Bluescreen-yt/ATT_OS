@@ -1,4 +1,11 @@
-local apiUrl = "https://github.com/repos/ErikBarker/ATT_OS/git/trees/main?recursive=1"
+local apiUrl = "https://api.github.com/repos/ErikBarker/ATT_OS/git/trees/main?recursive=1"
+
+local ignore = {
+    ["devnotes"] = true,
+    [".gitignore"] = true,
+    [".gitkeep"] = true,
+    ["install.lua"] = true
+}
 
 local headers = {["User-Agent"]="CC-Tweaked-Installer-ATTOS"}
 local res, err= http.get(apiUrl, headers);
@@ -9,7 +16,7 @@ if not res then
     return
 end
 
-local data = textutils.unserialiseJSON(res.readall())
+local data = textutils.unserialiseJSON(res.readAll())
 res.close()
 
 if not data or not data.tree then
