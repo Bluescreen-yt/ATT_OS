@@ -1,5 +1,5 @@
 print("ATTOS")
-print("Booting Kernal")
+print("Booting Kernel")
 
-local Kernal = dofile("system/kernal.lua")
-Kernal.boot()
+local Kernel = require("/system/kernel")
+Kernel.boot()

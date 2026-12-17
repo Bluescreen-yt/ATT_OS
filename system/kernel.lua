@@ -1,16 +1,19 @@
-Kernal = {}
+Kernel = {}
 
 
 
 
-function Kernal.boot()
+function Kernel.boot()
 
 end
 
-function Kernal.run()
+function Kernel.run()
     
 end
 
-function Kernal.shutdown()
+function Kernel.shutdown()
     
 end
+
+
+return Kernel -- return itself

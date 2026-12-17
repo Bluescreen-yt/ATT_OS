@@ -19,19 +19,19 @@
 
 
 ## Notes
-- Monolithic kernal
+- Monolithic Kernel
 
 ## Steps
 0. [ ] prjct structure
-1. [ ] base kernal
+1. [ ] base Kernel
     - [ ] entriey point
-    - [ ] kernal init sys
+    - [ ] Kernel init sys
     - [ ] base logging system
         - log levels (log, warn, error, debug)
         - log formating
         - log storage
     - [ ] module loader
-        - load kernal subsystems
+        - load Kernel subsystems
         - init order
         - error handling
         - modual dependencies
